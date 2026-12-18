@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas para Todos</title>
+
+<style>
+:root {
+  --fondo: #0b1020;
+  --panel: #151e33;
+  --azul: #60a5fa;
+  --verde: #34d399;
+  --texto: #f1f5f9;
+  --suave: #aab8ce;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, Arial, sans-serif;
+}
+header {
+  padding: 20px;
+  text-align: center;
+  background: #111a2e;
+  border-bottom: 1px solid #26334b;
+}
+header h1 { margin: 0; color: var(--azul); }
+header p { color: var(--suave); }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-weight: bold;
+  background: #263653;
+  color: white;
+}
+button:hover { background: #375078; }
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+.hero {
+  background: linear-gradient(135deg,#172c50,#203b66);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+.hero h2 { font-size: 30px; }
+.hero p { color: var(--suave); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #293852;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.card h3 { color: var(--verde); }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #40516d;
+  background: #0c1527;
+  color: white;
+  font-size: 16px;
+}
+.resultado {
+  background: #0c1527;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.oculto { display: none; }
+.verde { color: var(--verde); }
+.azul { color: var(--azul); }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--suave);
+}
+canvas {
+  width: 100%;
+  height: 280px;
+  background: #0c1527;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>∑ Matemáticas para Todos</h1>
+  <p>Descubre, comprende y domina las matemáticas.</p>
+</header>
+
+<nav>
+  <button onclick="ir('inicio')">Inicio</button>
+  <button onclick="ir('cursos')">Aprender</button>
+  <button onclick="ir('tutor')">Profesor virtual</button>
+  <button onclick="ir('ejercicios')">Ejercicios</button>
+  <button onclick="ir('laboratorio')">Laboratorio</button>
+</nav>
+
+<main>
+
+<section id="inicio">
+  <div class="hero">
+    <h2>¡Las matemáticas son para todos!</h2>
+    <p>Aprende desde cero, pregunta sin miedo y descubre
+    el maravilloso mundo de los números.</p>
+    <button onclick="ir('cursos')">Comenzar a aprender →</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📚 Aprende</h3>
+      <p>Construye tus conocimientos desde los fundamentos.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Comprende</h3>
+      <p>Entiende por qué funcionan las fórmulas.</p>
+    </div>
+    <div class="card">
+      <h3>✏️ Practica</h3>
+      <p>Resuelve problemas y comprueba tus respuestas.</p>
+    </div>
+    <div class="card">
+      <h3>🔬 Descubre</h3>
+      <p>Explora funciones, números y patrones.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cursos" class="oculto">
+  <h2>📚 Cursos de matemáticas</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Aritmética</h3>
+      <p>Números, suma, resta, multiplicación y división.</p>
+      <button onclick="leccion('aritmetica')">Estudiar</button>
+    </div>
+
+    <div class="card">
+      <h3>2. Fracciones</h3>
+      <p>Partes de un todo, equivalencias y operaciones.</p>
+      <button onclick="leccion('fracciones')">Estudiar</button>
+    </div>
+
+    <div class="card">
+      <h3>3. Álgebra</h3>
+      <p>Variables, expresiones y ecuaciones.</p>
+      <button onclick="leccion('algebra')">Estudiar</button>
+    </div>
+
+    <div class="card">
+      <h3>4. Geometría</h3>
+      <p>Figuras, perímetros, áreas y espacio.</p>
+      <button onclick="leccion('geometria')">Estudiar</button>
+    </div>
+
+    <div class="card">
+      <h3>5. Funciones</h3>
+      <p>Relaciones entre variables y gráficas.</p>
+      <button onclick="leccion('funciones')">Estudiar</button>
+    </div>
+
+    <div class="card">
+      <h3>6. Cálculo</h3>
+      <p>Límites, derivadas e integrales.</p>
+      <button onclick="leccion('calculo')">Estudiar</button>
+    </div>
+  </div>
+
+  <div id="contenidoCurso" class="card">
+    Selecciona un curso para comenzar.
+  </div>
+</section>
+
+<section id="tutor" class="oculto">
+  <h2>🤖 Profesor matemático virtual</h2>
+
+  <div class="card">
+    <p>Escribe una pregunta matemática.
+    Nuestro tutor inicial puede explicar operaciones,
+    fracciones, ecuaciones y conceptos básicos.</p>
+
+    <input id="pregunta" placeholder="Ejemplo: ¿Por qué menos por menos es más?">
+
+    <button onclick="preguntar()">Preguntar</button>
+
+    <div id="respuesta" class="resultado">
+      Aquí aparecerá la explicación.
+    </div>
+
+    <p style="color:var(--suave)">
+      Esta primera versión utiliza explicaciones programadas.
+      Todavía no está conectada a una IA generativa.
+    </p>
+  </div>
+</section>
+
+<section id="ejercicios" class="oculto">
+  <h2>✏️ Entrenamiento matemático</h2>
+
+  <div class="card">
+    <p id="problema"></p>
+
+    <input id="contestacion" type="number" placeholder="Tu respuesta">
+
+    <button onclick="comprobar()">Comprobar</button>
+    <button onclick="nuevo()">Otro ejercicio</button>
+
+    <div id="feedback" class="resultado"></div>
+    <h3 id="puntos">Puntos: 0</h3>
+  </div>
+</section>
+
+<section id="laboratorio" class="oculto">
+  <h2>🔬 Laboratorio de funciones</h2>
+
+  <div class="card">
+    <p>Explora la función lineal y = mx + b.</p>
+
+    <label>Pendiente m</label>
+    <input id="pendiente" type="number" value="2">
+
+    <label>Ordenada b</label>
+    <input id="ordenada" type="number" value="1">
+
+    <button onclick="dibujar()">Graficar</button>
+
+    <canvas id="grafica" width="600" height="300"></canvas>
+
+    <div id="formula" class="resultado"></div>
+  </div>
+
+  <div class="card">
+    <h3>Calculadora</h3>
+    <p>Introduce una operación aritmética sencilla.</p>
+    <input id="operacion" placeholder="Ejemplo: (12+8)/4">
+    <button onclick="calcular()">Calcular</button>
+    <div id="resultadoCalc" class="resultado"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Matemáticas para Todos · Aprender es descubrir.
+</footer>
+
+<script>
+function ir(id) {
+  document.querySelectorAll("main section")
+    .forEach(s => s.classList.add("oculto"));
+  document.getElementById(id).classList.remove("oculto");
+  window.scrollTo(0,0);
+}
+
+function leccion(tipo) {
+  const datos = {
+    aritmetica: `
+      <h2>Aritmética: el lenguaje de los números</h2>
+      <p>Los números nos permiten contar, medir y comparar.</p>
+      <p>Ejemplo: 7 + 5 = 12</p>
+      <p>Comenzamos con siete objetos y añadimos cinco.
+      Ahora tenemos doce.</p>
+      <p><b>La suma representa una unión de cantidades.</b></p>
+    `,
+    fracciones: `
+      <h2>Fracciones: partes de un todo</h2>
+      <p>Una fracción representa una cantidad dividida
+      en partes iguales.</p>
+      <p>1/2 significa una parte de dos partes iguales.</p>
+      <p>1/2 = 0.5 = 50%</p>
+      <p>Dos mitades forman una unidad completa.</p>
+    `,
+    algebra: `
+      <h2>Álgebra: números que podemos representar</h2>
+      <p>Una variable es un símbolo que representa
+      un número.</p>
+      <p>Si x + 3 = 8, buscamos el valor de x.</p>
+      <p>Restamos 3 a ambos lados:</p>
+      <p>x = 8 - 3 = 5</p>
+      <p>La solución es x = 5.</p>
+    `,
+    geometria: `
+      <h2>Geometría: las formas del mundo</h2>
+      <p>Un rectángulo tiene cuatro lados y cuatro
+      ángulos rectos.</p>
+      <p>Su área es base por altura.</p>
+      <p>Si la base es 5 y la altura es 3:</p>
+      <p>A = 5 × 3 = 15 unidades cuadradas.</p>
+    `,
+    funciones: `
+      <h2>Funciones: una regla que relaciona números</h2>
+      <p>Una función asigna un resultado a cada entrada.</p>
+      <p>Ejemplo: f(x) = 2x + 1</p>
+      <p>Si x = 3, entonces f(3) = 2(3) + 1 = 7.</p>
+      <p>Cada valor de entrada produce un resultado.</p>
+    `,
+    calculo: `
+      <h2>Cálculo: estudiar el cambio y la acumulación</h2>
+      <p>La derivada mide cómo cambia una función.</p>
+      <p>Para f(x) = x², su derivada es f'(x) = 2x.</p>
+      <p>La integral permite estudiar acumulaciones
+      y recuperar funciones a partir de sus derivadas,
+      bajo las condiciones correspondientes.</p>
+    `
+  };
+
+  document.getElementById("contenidoCurso").innerHTML =
+    datos[tipo] || "Lección no disponible.";
+}
+
+function preguntar() {
+  let q = document.getElementById("pregunta").value.toLowerCase();
+  let r = "Vamos a estudiar tu pregunta paso a paso. " +
+    "Primero identifica los datos, después la operación " +
+    "y finalmente verifica el resultado.";
+
+  if(q.includes("menos por menos") || q.includes("negativo por negativo")) {
+    r = `
+      <b>¿Por qué un negativo por otro negativo da positivo?</b><br><br>
+      Observa esta secuencia:<br>
+      3 × (-2) = -6<br>
+      2 × (-2) = -4<br>
+      1 × (-2) = -2<br>
+      0 × (-2) = 0<br>
+      -1 × (-2) = 2<br><br>
+      Cada vez que el primer factor disminuye una unidad,
+      el resultado aumenta 2.<br>
+      Para conservar la distributividad y la regla
+      de los signos, (-1) × (-2) = 2.
+    `;
+  }
+  else if(q.includes("fraccion") || q.includes("1/2")) {
+    r = `
+      Una fracción representa una división.<br><br>
+      1/2 significa 1 dividido entre 2.<br>
+      1 ÷ 2 = 0.5<br><br>
+      Por eso 1/2 = 0.5.<br>
+      Si dividimos una unidad en dos partes iguales,
+      cada parte mide la mitad.
+    `;
+  }
+  else if(q.includes("ecuacion") || q.includes("x")) {
+    r = `
+      Una ecuación es una igualdad que contiene
+      una cantidad desconocida.<br><br>
+      Ejemplo: x + 3 = 8<br>
+      Restamos 3 a ambos lados.<br>
+      x = 8 - 3<br>
+      x = 5<br><br>
+      Comprobación: 5 + 3 = 8.
+    `;
+  }
+  else if(q.includes("pi")) {
+    r = `
+      Pi es la razón entre la longitud de una
+      circunferencia y su diámetro.<br><br>
+      π ≈ 3.141592653589793...<br><br>
+      Es un número irracional: su expresión decimal
+      no termina ni se repite periódicamente.
+    `;
+  }
+  document.getElementById("respuesta").innerHTML = r;
+}
+
+let a,b,correcto,puntaje=0;
+
+function nuevo() {
+  a = Math.floor(Math.random()*20)+1;
+  b = Math.floor(Math.random()*20)+1;
+  correcto = a+b;
+  document.getElementById("problema").innerText =
+    `¿Cuánto es ${a} + ${b}?`;
+  document.getElementById("contestacion").value = "";
+  document.getElementById("feedback").innerText = "";
+}
+function comprobar() {
+  let v = Number(document.getElementById("contestacion").value);
+  if(v === correcto) {
+    puntaje++;
+    document.getElementById("feedback").innerHTML =
+      "<span class='verde'>¡Correcto! " +
+      a + " + " + b + " = " + correcto + "</span>";
+  } else {
+    document.getElementById("feedback").innerHTML =
+      "Todavía no. Recuerda: " + a + " + " + b +
+      " = " + correcto + ". Inténtalo de nuevo.";
+  }
+  document.getElementById("puntos").innerText =
+    "Puntos: " + puntaje;
+}
+nuevo();
+
+function dibujar() {
+  const m = Number(document.getElementById("pendiente").value);
+  const b = Number(document.getElementById("ordenada").value);
+  const c = document.getElementById("grafica");
+  const ctx = c.getContext("2d");
+  const w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);
+
+  const X=x=>w/2+x*25;
+  const Y=y=>h/2-y*25;
+
+  ctx.strokeStyle="#40516d";
+  ctx.lineWidth=1;
+
+  for(let i=-12;i<=12;i++) {
+    ctx.beginPath();
+    ctx.moveTo(X(i),0);
+    ctx.lineTo(X(i),h);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0,Y(i));
+    ctx.lineTo(w,Y(i));
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle="#aab8ce";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(0,Y(0));
+  ctx.lineTo(w,Y(0));
+  ctx.moveTo(X(0),0);
+  ctx.lineTo(X(0),h);
+  ctx.stroke();
+
+  ctx.strokeStyle="#34d399";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+
+  for(let x=-12;x<=12;x+=0.1) {
+    let y=m*x+b;
+    if(x===-12) ctx.moveTo(X(x),Y(y));
+    else ctx.lineTo(X(x),Y(y));
+  }
+  ctx.stroke();
+
+  document.getElementById("formula").innerText =
+    "Función: y = " + m + "x + " + b;
+}
+dibujar();
+
+function calcular() {
+  const s=document.getElementById("operacion").value;
+  if(!/^[0-9+\-*/().\s]+$/.test(s)) {
+    document.getElementById("resultadoCalc").innerText =
+      "Introduce una operación numérica válida.";
+    return;
+  }
+  try {
+    const v=Function('"use strict";return ('+s+')')();
+    document.getElementById("resultadoCalc").innerText =
+      Number.isFinite(v) ? "Resultado: "+v : "Operación no válida.";
+  } catch(e) {
+    document.getElementById("resultadoCalc").innerText =
+      "Revisa la operación.";
+  }
+}
+</script>
+
+</body>
+</html>
